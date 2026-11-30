@@ -527,6 +527,35 @@ body:has(#glist) .ph p,body:has(.lbtns) .ph p{display:none}
 #setBtn{position:absolute;top:calc(10px + env(safe-area-inset-top));inset-inline-end:12px;width:40px;height:40px;padding:0!important;justify-content:center;border-radius:12px;z-index:2}
 #setBtn span{display:none}#setBtn svg{width:20px!important;height:20px!important}
 header .nav{padding-bottom:8px!important}
+@media (min-width:760px){
+ #app.wrap,#app{max-width:1080px;margin:0 auto;padding:0 24px!important}
+ header .nav,header .tabs{max-width:1080px;margin-inline:auto}
+ header .tabs a b{font-size:13px!important}
+ .page{gap:16px!important;padding-top:16px!important;justify-content:flex-start}
+ .fill{flex:none!important}
+ .ph h2{font-size:24px!important}.ph p{font-size:14px!important;display:block!important}
+ .homeintro{font-size:15px}
+ .quick{display:grid!important;grid-template-columns:repeat(3,1fr);gap:16px}
+ .quick .qc{flex:none!important;flex-direction:column!important;align-items:flex-start!important;min-height:150px;padding:20px!important;gap:12px!important}
+ .quick .qc b{font-size:18px!important}.quick .qc small{font-size:14px!important}
+ .quick .qc .ic{width:52px!important;height:52px!important}
+ .cgrid{display:grid!important;grid-template-columns:repeat(2,1fr);gap:12px}
+ .cgrid .card{flex:none!important;min-height:84px;padding:12px 16px!important}
+ .cgrid .card h3{font-size:16px!important}.cgrid .card .when{font-size:13px}
+ .glist{display:grid!important;grid-template-columns:1fr 1fr;gap:8px 12px;overflow:visible!important}
+ .glist .gh{grid-column:1/-1;font-size:13px}
+ .grow .gt b{font-size:14px}.grow .gt small,.grow .yr{font-size:13px}
+ .list,.list.fill{display:grid!important;grid-template-columns:1fr 1fr!important;grid-auto-rows:auto!important;gap:12px!important;overflow:visible!important}
+ .row2 b{font-size:14px!important}.row2 small{font-size:12px!important}
+ .lgrid{display:grid!important;grid-template-columns:repeat(3,1fr);gap:16px}
+ .lgrid .card.big{min-height:300px}
+ .qrp{padding:24px 0}.qrp .qrbox{width:300px!important;height:300px!important}
+ .tool2,.page>form,.page .panel{max-width:760px;width:100%;margin-inline:auto}
+ .notice{font-size:13px}
+}
+@media (min-width:1100px){
+ .cgrid{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
 <body>
