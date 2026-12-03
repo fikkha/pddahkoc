@@ -593,6 +593,24 @@ html.gs-on,html.gs-on body{overflow:hidden}
 #srchBtn{position:absolute;top:calc(10px + env(safe-area-inset-top));inset-inline-end:58px;width:40px;height:40px;padding:0!important;justify-content:center;border-radius:12px;z-index:2}
 @media (max-width:600px){body:not(.on-home) header .brand{margin-inline-end:56px}}
 #srchBtn span{display:none}#srchBtn svg{width:20px!important;height:20px!important}
+/* ===== app feel v3: same header on every tab, 44px tap targets (layout only) ===== */
+body.on-home header .logoMini,body.on-home header .logoMini svg,body.on-home header .logoMini .mk{width:44px!important;height:44px!important}
+body.on-home header .brand{flex-direction:row;gap:8px}
+body.on-home header .brand strong{font-size:16px;text-align:start}
+body.on-home header .brand small{text-align:start}
+@media (max-width:600px){header .brand{margin-inline-end:104px}}
+#setBtn,#srchBtn{width:44px;height:44px;top:calc(8px + env(safe-area-inset-top))}
+#srchBtn{inset-inline-end:62px}
+.tool2 .th .iconbtn{width:44px;height:44px}
+.tool2 .inp{height:44px}.tool2 .seg button{min-height:44px}
+.tool2 .actions .btn{height:44px}
+.fx summary{padding:12.5px 0}
+.qrp .acts .btn{height:44px}
+.lbtn .lb{height:36px}
+.btn.sm{min-height:36px}.tool2 .btn.sm{min-height:44px}.search.sm input{height:44px}
+.rec .recent{flex-wrap:wrap;overflow:hidden;max-height:44px;row-gap:12px}.rec .chip{min-height:44px;flex:0 1 auto;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media (max-width:360px){header .tabs a b{font-size:9.5px!important}}
+@media (min-width:760px){.glist{grid-template-columns:repeat(2,minmax(0,1fr))!important}.list,.list.fill{grid-template-columns:repeat(2,minmax(0,1fr))!important}.glist>*,.list>*{min-width:0}}
 </style>
 </head>
 <body>
