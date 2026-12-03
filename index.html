@@ -1864,7 +1864,7 @@ const ACCESSED='2026-11-30';
 
 /* Local anesthetics — AAPD table (cartridge 1.7 mL) */
 const LA={
- /* maxTot = AAPD "maximum total dosage" (mg) — the mg/kg result is capped by it for heavier patients */
+ /* maxTot = max total dose (mg) from earlier AAPD table editions (the 2023 table lists mg/kg only); kept as a conservative cap — the mg/kg result is capped by it for heavier patients */
  lido100:{n:'Lidocaine 2% + epinephrine 1:100,000',mgkg:4.4,conc:20,maxTot:300},
  lido50:{n:'Lidocaine 2% + epinephrine 1:50,000',mgkg:4.4,conc:20,maxTot:300},
  arti100:{n:'Articaine 4% + epinephrine 1:100,000',mgkg:7,conc:40,minAgeY:4,maxTot:500},
