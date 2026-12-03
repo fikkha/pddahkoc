@@ -552,6 +552,8 @@ header .nav{padding-bottom:8px!important}
  .qrp{padding:24px 0}.qrp .qrbox{width:300px!important;height:300px!important}
  .tool2,.page>form,.page .panel{max-width:760px;width:100%;margin-inline:auto}
  .notice{font-size:13px}
+ body.on-home .page{justify-content:center!important}
+ .lgrid .card.big{min-height:200px}
 }
 @media (min-width:1100px){
  .cgrid{grid-template-columns:repeat(3,1fr)}
@@ -1862,13 +1864,14 @@ const ACCESSED='2026-11-30';
 
 /* Local anesthetics — AAPD table (cartridge 1.7 mL) */
 const LA={
- lido100:{n:'Lidocaine 2% + epinephrine 1:100,000',mgkg:4.4,conc:20},
- lido50:{n:'Lidocaine 2% + epinephrine 1:50,000',mgkg:4.4,conc:20},
- arti100:{n:'Articaine 4% + epinephrine 1:100,000',mgkg:7,conc:40,minAgeY:4},
- arti200:{n:'Articaine 4% + epinephrine 1:200,000',mgkg:7,conc:40,minAgeY:4},
- mepi3:{n:'Mepivacaine 3% (plain)',mgkg:4.4,conc:30},
- mepi2:{n:'Mepivacaine 2% + levonordefrin 1:20,000',mgkg:4.4,conc:20},
- bupi:{n:'Bupivacaine 0.5% + epinephrine 1:200,000',mgkg:1.3,conc:5,minAgeY:12},
+ /* maxTot = AAPD "maximum total dosage" (mg) — the mg/kg result is capped by it for heavier patients */
+ lido100:{n:'Lidocaine 2% + epinephrine 1:100,000',mgkg:4.4,conc:20,maxTot:300},
+ lido50:{n:'Lidocaine 2% + epinephrine 1:50,000',mgkg:4.4,conc:20,maxTot:300},
+ arti100:{n:'Articaine 4% + epinephrine 1:100,000',mgkg:7,conc:40,minAgeY:4,maxTot:500},
+ arti200:{n:'Articaine 4% + epinephrine 1:200,000',mgkg:7,conc:40,minAgeY:4,maxTot:500},
+ mepi3:{n:'Mepivacaine 3% (plain)',mgkg:4.4,conc:30,maxTot:300},
+ mepi2:{n:'Mepivacaine 2% + levonordefrin 1:20,000',mgkg:4.4,conc:20,maxTot:300},
+ bupi:{n:'Bupivacaine 0.5% + epinephrine 1:200,000',mgkg:1.3,conc:5,minAgeY:12,maxTot:90},
  /* Prilocaine: AAPD Sedation Record (Reference Manual V40/No6, 2018–19, p. 500): 4%, 68 mg/1.7 mL, 6 mg/kg, not to exceed 400 mg total.
     NOT the Citanest label's 8 mg/kg. */
  prilo:{n:'Prilocaine 4%',mgkg:6,conc:40,maxTot:400,src:'sed'}
@@ -1968,7 +1971,7 @@ const DOSE={la:doseLA,abx:doseABX,proph:doseProph,pain:dosePain,afv:doseAFV,fl:d
 const DT={
 ar:{priloMet:'تنبيه: البريلوكايين مرتبط بخطر الميثيموغلوبين في الدم (methemoglobinemia) — تجنّبه عند المرضى المعرضين لهذا الخطر.',priloRev:'لازم يراجعها الطبيب ويعتمدها قبل الاستخدام السريري.',priloSrc:'المصدر: نموذج التخدير (Sedation Record) من AAPD، طبعة 2018–19 ص 500 (6 ملغ/كغ، بحد أقصى 400 ملغ). النسخة الحالية من النموذج ما تذكر البريلوكايين. ما استخدمنا حد نشرة Citanest (8 ملغ/كغ).',laPrilo:'البريلوكايين غير موجود في جدول AAPD للمخدّرات الموضعية، فما نحسبه — لم يتم التحقق السريري بعد.',laLow:'استخدم أقل جرعة فعّالة. (AAPD)',laInfant:'الرضّع أقل من ٦ أشهر: خفّض جرعة مخدّرات الأميد بنسبة ٣٠٪. (AAPD)',laArti:'الأرتيكايين غير موصى به تحت عمر ٤ سنوات. (AAPD)',laBupi:'البوبيفاكايين غير موصى به تحت عمر ١٢ سنة. (AAPD)',
  maxDose:'الحد الأقصى',maxCarts:'أقصى عدد كارتريدج',dose:'الجرعة',daily:'الجرعة اليومية',day1:'اليوم الأول',day2_5:'بعدها',then:'بعدها',once:'مرة واحدة',onceDaily:'مرة يوميًا',days:'أيام',duration:'المدة',maxDay:'الحد اليومي',or:'أو',
- abxAge3m:'المرجع يحدد هذا الدواء للأطفال فوق ٣ أشهر — ما نحسب لهذا العمر.',indNA:'هذا الاستطباب ما له جرعة لهذا الدواء في المرجع. اختر «قياسي» أو دواء آخر.',over40:'الوزن ٤٠ كغ أو أكثر: المرجع يعطي جرعات البالغين (تحت).',
+ abxAge3m:'المرجع يحدد هذا الدواء للأطفال فوق ٣ أشهر — ما نحسب لهذا العمر.',indNA:'هذا الاستطباب ما له جرعة لهذا الدواء في المرجع. اختار «قياسي» أو دواء ثاني.',over40:'الوزن ٤٠ كغ أو أكثر: المرجع يعطي جرعات البالغين (تحت).',
  cephWarn:'لا يُعطى السيفالكسين لمن عنده تاريخ تأق أو وذمة وعائية أو شرى مع البنسلين. (AAPD)',clindaProph:'الكلينداميسين لم يعد موصى به للوقاية. (AAPD)',metroWarn:'استخدام خارج النشرة (off-label) حسب المرجع.',notAdult:'جرعة الطفل لا تتجاوز جرعة البالغ. (AAPD)',
  prophTime:'جرعة واحدة قبل الإجراء بـ ٣٠–٦٠ دقيقة. (AAPD)',ibuAge:'المرجع يحدد الإيبوبروفين لأكبر من ٦ أشهر — ما نحسب لهذا العمر.',afvMismatch:'هذا الدواء غير مخصص لهذه الحالة في المرجع. الفطريات: نيستاتين/كلوتريمازول/فلوكونازول. الهربس: أسيكلوفير/فالاسيكلوفير.',
  clotAge:'المرجع يحدد الكلوتريمازول لأكبر من ٣ سنوات.',valaAge:'هذا العمر خارج ما يحدده المرجع للفالاسيكلوفير في هذه الحالة — راجع المرجع.',
@@ -1999,6 +2002,8 @@ const VERIFIED = {
 const $=s=>document.querySelector(s);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Arabic-aware search key: lower-case, strip tashkeel/tatweel, أإآٱ→ا، ة→ه، ى→ي، ؤ→و، ئ→ي */
+const nz=s=>String(s||'').toLowerCase().replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/[ىی]/g,'ي').replace(/ک/g,'ك').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim();
 
 const ICONS={
  shield:`<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 8 83 20v25c0 23-13 38-33 48C30 83 17 68 17 45V20L50 8Z" fill="#EAF2FF" stroke="#3268CF" stroke-width="5"/><path d="M37 32c0-7 5-11 13-11s13 4 13 11c0 5-3 8-3 13 0 10-5 21-10 21s-10-11-10-21c0-5-3-8-3-13Z" fill="white" stroke="#3268CF" stroke-width="4"/><path d="M50 34v14M43 41h14" stroke="#1A9D9A" stroke-width="4" stroke-linecap="round"/><circle cx="72" cy="26" r="5" fill="#EFBD4C"/></svg>`,
@@ -2030,17 +2035,17 @@ const T={ar:{
  qCalc:'حاسبات الجرعات',qCalcD:'سبع أدوات منفصلة بمدخلات واضحة وتحقق من القيم',qGuide:'إرشادات AAPD',qGuideD:'مكتبة مراجع رسمية مع السنة ورابط المصدر',qLearn:'حالات ولآلئ سريرية',qLearnD:'حالات، لآلئ سريرية، ونصائح للأهالي',soon:'قريبًا',
  recent:'آخر الأدوات المستخدمة',recentD:'محفوظة على جهازك فقط',recentEmpty:'لسه ما استخدمت أي أداة. أول ما تفتح حاسبة بتطلع هني.',
  logoTitle:'اختاروا اتجاه الشعار',logoSub:'اضغط على أي خيار وشوفه مباشرة بالموقع، قبل اعتماد الشعار النهائي.',selected:'الشعار المحدد للمعاينة: ',
- noticeT:'تنبيه مهم',noticeX:'هذه الأدوات مرجع سريري مساعد ولا تغني عن تقدير الطبيب، ولا عن السياسة المحلية المعتمدة، ولا عن نشرة الدواء الرسمية. أي قيمة لم تتم مراجعتها سريريًا تظهر «لم يتم التحقق السريري بعد» ولا تُحسب.',
- calcTitle:'حاسبات الجرعات',calcSub:'سبع أدوات منفصلة. النتائج تظهر فقط بعد اعتماد المصدر والمراجعة السريرية.',all:'عرض الكل',
+ noticeT:'تنبيه مهم',noticeX:'هذه الأدوات مرجع سريري مساعد ولا تغني عن تقدير الطبيب، ولا عن السياسة المحلية المعتمدة، ولا عن نشرة الدواء الرسمية. كل نتيجة تبيّن مصدرها الرسمي، وكلها للحين بانتظار مراجعة القسم واعتماده.',
+ calcTitle:'حاسبات الجرعات',calcSub:'سبع أدوات منفصلة. كل قيمة مأخوذة من مصدر رسمي موثّق، وبانتظار مراجعة القسم.',all:'عرض الكل',
  pending:'لم يتم التحقق السريري بعد',pendingS:'بانتظار المصدر والمراجعة',active:'طريقة محددة · بانتظار مراجعة القسم',
  guideTitle:'مكتبة الإرشادات',guideSub:'روابط رسمية من AAPD مع سنة الإصدار. الملخصات تُضاف بعد مراجعة الوثيقة.',fAll:'الكل',fCpg:'إرشادات سريرية',fBp:'أفضل الممارسات',fDir:'الدليل الكامل',
  page:'صفحة الإرشاد',pdf:'ملف PDF الرسمي',sumPending:'الملخص: يُكتب بعد مراجعة الوثيقة الرسمية من الفريق السريري.',lastRev:'آخر مراجعة سريرية: لم تتم بعد',linkChk:'تم التأكد من الرابط: ',org:'AAPD',
  learnTitle:'حالات ولآلئ سريرية',learnSub:'يفتح بعد اعتماد المحتوى ومراجعة مصادره.',lc1:'حالات سريرية',lc2:'لآلئ سريرية',lc3:'نصائح للأهالي والمرضى',
  qrTitle:'رمز QR للموقع',qrPh:'رمز QR يُنشأ بعد نشر الموقع على رابطه النهائي.',qrPhS:'بعد النشر',qrCap:'امسح الرمز لفتح موقع PDDAH',qrDl:'تحميل PNG',qrSvg:'تحميل SVG',qrPrint:'طباعة للعيادة',
  credits:'التنفيذ',d1:'د. شهد الشمالي — قسم الأطفال',d2:'د. عبدالرحمن الفهد — قسم الطب العام',sup:'تحت إشراف رئيس المركز د. صلاح المذن',supT:'تحت إشراف رئيس المركز',supN:'د. صلاح المذن',fullDept:'قسم أسنان الأطفال · مستشفى الأحمدي',madeBy:'تطوير',srcT:'المصادر:',
- back:'رجوع',home:'الرئيسية',reset:'مسح',copy:'نسخ النتيجة',calcBtn:'احسب',copied:'تم النسخ ✓',copyNote:'تحقق من المصدر قبل الاستخدام — PDDAH',
+ back:'رجوع',home:'الرئيسية',reset:'مسح',copy:'نسخ النتيجة',calcBtn:'احسب',copied:'تم النسخ ✓',copyFail:'ما انتسخت النتيجة — المتصفح منع النسخ، جرّب مرة ثانية',saved:'انحفظ الملف ✓',saveFail:'ما انحفظ الملف — جرّب مرة ثانية',edit:'تعديل',show:'إظهار كلمة المرور',copyNote:'تحقق من المصدر قبل الاستخدام — PDDAH',
  weight:'الوزن',age:'العمر',ageY:'سنة',ageM:'شهر',unit:'الوحدة',kg:'كغ',lb:'رطل',equals:'يعادل',
- eReq:'هذه الخانة مطلوبة',eNum:'أدخل رقمًا صحيحًا',eRange:'القيمة خارج النطاق المعقول',eSel:'اختر من القائمة',
+ eReq:'هذه الخانة مطلوبة',eNum:'أدخل رقمًا صحيحًا',eRange:'القيمة خارج النطاق المعقول',eSel:'اختار من القائمة',
  needs:'المدخلات المطلوبة',formula:'المعادلة وخطوات الحساب',source:'المصدر',reviewer:'المراجعة السريرية',notReviewed:'بانتظار اعتماد القسم',
  pendResT:'لم يتم التحقق السريري بعد',pendResX:'المدخلات صحيحة، لكن ما في قيم دوائية معتمدة لهذه الأداة للحين، فما نعرض أي جرعة. تُضاف القيم بعد اعتماد المصدر والمراجعة السريرية.',
  inputsOk:'المدخلات المستلمة',
@@ -2060,15 +2065,15 @@ const T={ar:{
  qCalc:'Dose calculators',qCalcD:'Seven separate tools with clear inputs and validation',qGuide:'AAPD guidelines',qGuideD:'Official references with year and source link',qLearn:'Clinical cases & pearls',qLearnD:'Cases, clinical pearls and parent education',soon:'Coming soon',
  recent:'Recently used tools',recentD:'Stored on this device only',recentEmpty:'No tools used yet. Tools you open will appear here.',
  logoTitle:'Choose a logo direction',logoSub:'Tap an option to preview it across the site before the final logo is approved.',selected:'Selected logo preview: ',
- noticeT:'Important',noticeX:'These tools support clinical reference and do not replace clinician judgment, current local policy, or official prescribing information. Any value not yet clinically reviewed shows “Not yet clinically verified” and is not calculated.',
- calcTitle:'Dose calculators',calcSub:'Seven separate tools. Results appear only after a source is approved and clinically reviewed.',all:'View all',
+ noticeT:'Important',noticeX:'These tools support clinical reference and do not replace clinician judgment, current local policy, or official prescribing information. Every result shows its official source, and all are still awaiting the department’s clinical review.',
+ calcTitle:'Dose calculators',calcSub:'Seven separate tools. Every value comes from a cited official source and awaits department review.',all:'View all',
  pending:'Not yet clinically verified',pendingS:'Awaiting source & review',active:'Specified method · awaiting department review',
  guideTitle:'Guideline library',guideSub:'Official AAPD links with publication year. Summaries are added after document review.',fAll:'All',fCpg:'Clinical practice guidelines',fBp:'Best practices',fDir:'Full directory',
  page:'Guideline page',pdf:'Official PDF',sumPending:'Summary: written after the clinical team reviews the official document.',lastRev:'Last clinical review: not yet',linkChk:'Link checked: ',org:'AAPD',
  learnTitle:'Clinical cases & pearls',learnSub:'Opens once content is approved and its sources are checked.',lc1:'Clinical cases',lc2:'Clinical pearls',lc3:'Parent & patient education',
  qrTitle:'Website QR code',qrPh:'The QR code is created after the website is published on its final URL.',qrPhS:'After publishing',qrCap:'Scan to open the PDDAH website',qrDl:'Download PNG',qrSvg:'Download SVG',qrPrint:'Print for the clinic',
- credits:'Implemented by',d1:'Dr. Shahad Al-Shimali — Pediatric Dentistry Department',d2:'Dr. Abdulrahman Al-Fahad — General Practice Department',sup:'Under the supervision of Center Head Dr. Salah Al-Mathen',supT:'Under the supervision of the Center Head',supN:'Dr. Salah Al-Mithan',fullDept:'Pediatric Dentistry Department · Ahmadi Hospital',madeBy:'Developed by',srcT:'Sources:',
- back:'Back',home:'Home',reset:'Reset',copy:'Copy result',calcBtn:'Calculate',copied:'Copied ✓',copyNote:'Verify against the source before use — PDDAH',
+ credits:'Implemented by',d1:'Dr. Shahad Al-Shimali — Pediatric Dentistry Department',d2:'Dr. Abdulrahman Al-Fahad — General Practice Department',sup:'Under the supervision of Center Head Dr. Salah Al-Mithan',supT:'Under the supervision of the Center Head',supN:'Dr. Salah Al-Mithan',fullDept:'Pediatric Dentistry Department · Ahmadi Hospital',madeBy:'Developed by',srcT:'Sources:',
+ back:'Back',home:'Home',reset:'Reset',copy:'Copy result',calcBtn:'Calculate',copied:'Copied ✓',copyFail:'Not copied — the browser blocked copying, please try again',saved:'File saved ✓',saveFail:'File not saved — please try again',edit:'Edit',show:'Show password',copyNote:'Verify against the source before use — PDDAH',
  weight:'Weight',age:'Age',ageY:'years',ageM:'months',unit:'Unit',kg:'kg',lb:'lb',equals:'equals',
  eReq:'This field is required',eNum:'Enter a valid number',eRange:'Value is outside the plausible range',eSel:'Choose from the list',
  needs:'Required inputs',formula:'Formula and calculation steps',source:'Source',reviewer:'Clinical review',notReviewed:'Awaiting department approval',
@@ -2087,8 +2092,8 @@ const W={k:'weight'},A={k:'age'};
 const CALCS=[
  {id:'la',uAr:'قبل أي حقنة تخدير: الحد الأقصى وعدد الكارتريدج',uEn:'Before any injection: maximum dose and cartridges',ic:'syringe',ar:'التخدير الموضعي',en:'Local anesthetic',dAr:'الحد الأقصى بالملغ وعدد الكارتريدج',dEn:'Maximum dose in mg and cartridges',kw:'anesthesia lidocaine articaine mepivacaine prilocaine تخدير ليدوكايين',
   fields:[A,W,{k:'sel',id:'agent',ar:'المادة المخدّرة',en:'Anesthetic agent',opts:Object.entries(LA).map(([k,v])=>[k,v.n])},{k:'seg',id:'cvol',ar:'حجم الكارتريدج المستخدم بالعيادة',en:'Cartridge volume used in the clinic',opts:[['1.7','1.7 mL'],['1.8','1.8 mL'],['2.2','2.2 mL']]}],
-  fAr:'أقصى جرعة (ملغ) = الوزن × الحد (ملغ/كغ)\nملغ الكارتريدج = التركيز (ملغ/مل) × حجم الكارتريدج\nالكارتريدج = أقصى جرعة ÷ ملغ الكارتريدج\nليدو/ميبي 4.4 · أرتي 7 · بوبي 1.3 · بريلو 6 (≤400 ملغ)',
-  fEn:'Max dose (mg) = weight × max (mg/kg)\nmg per cartridge = concentration (mg/mL) × cartridge volume\nCartridges = max dose ÷ mg per cartridge\nLido/Mepi 4.4 · Arti 7 · Bupi 1.3 · Prilo 6 mg/kg (≤400 mg)'},
+  fAr:'أقصى جرعة (ملغ) = الوزن × الحد (ملغ/كغ)، بدون تجاوز الحد الكلي\nملغ الكارتريدج = التركيز (ملغ/مل) × حجم الكارتريدج\nالكارتريدج = أقصى جرعة ÷ ملغ الكارتريدج\nليدو/ميبي 4.4 (≤300 ملغ) · أرتي 7 (≤500 ملغ) · بوبي 1.3 (≤90 ملغ) · بريلو 6 (≤400 ملغ)',
+  fEn:'Max dose (mg) = weight × max (mg/kg), not above the max total\nmg per cartridge = concentration (mg/mL) × cartridge volume\nCartridges = max dose ÷ mg per cartridge\nLido/Mepi 4.4 (≤300 mg) · Arti 7 (≤500 mg) · Bupi 1.3 (≤90 mg) · Prilo 6 mg/kg (≤400 mg)'},
  {id:'pain',uAr:'بعد الإجراء أو عند ألم الأسنان',uEn:'After a procedure or for dental pain',ic:'thermometer',ar:'مسكنات الألم',en:'Pain medication',dAr:'الجرعة، الفاصل، والحد اليومي',dEn:'Dose, interval and daily maximum',kw:'pain paracetamol acetaminophen ibuprofen مسكن باراسيتامول ايبوبروفين',
   fields:[A,W,{k:'sel',id:'med',ar:'الدواء',en:'Medication',opts:[['para','Paracetamol (acetaminophen)'],['ibu','Ibuprofen']]}],
   fAr:'أقل من 12 سنة: الجرعة = الوزن × ملغ/كغ/جرعة\nمع الحد اليومي (ملغ/كغ/يوم أو ملغ/يوم)\n12 سنة فأكثر: جرعات ثابتة',
@@ -2171,9 +2176,9 @@ function render(){
 }
 
 /* ---------- pieces (fit-to-screen layout) ---------- */
-function search(q){q=q.trim().toLowerCase();if(!q)return null;const hit=s=>s.toLowerCase().includes(q);
+function search(q){q=nz(q);if(!q)return null;const hit=s=>nz(s).includes(q);
  return [...CALCS.filter(c=>hit(c.ar)||hit(c.en)||hit(c.dAr)||hit(c.dEn)||hit(c.kw)).map(c=>({h:'#/calc/'+c.id,l:L(c),ic:c.ic,ty:t('tCalc')})),
-  ...GUIDES.filter(g=>hit(g.ar)||hit(g.en)||hit(g.kw)||hit(g.topicAr)||hit(g.topicEn)).map(g=>({h:'#/guides',l:lang==='ar'?g.ar:g.en,ic:'file-text',ty:t('tGuide')}))]}
+  ...GUIDES.filter(g=>hit(g.ar)||hit(g.en)||hit(g.kw)||hit(g.topicAr)||hit(g.topicEn)).map(g=>({h:g.pdf||g.page,x:1,l:lang==='ar'?g.ar:g.en,ic:'file-text',ty:t('tGuide')}))]}
 const head=(h,p,extra)=>`<div class="ph"><div><h2>${h}</h2>${p?`<p>${p}</p>`:''}</div>${extra||''}</div>`;
 const okBadge=c=>{const fl=c.id==='fluid',ok=fl||VERIFIED[c.id];return `<span class="badge ${ok?'b-ok':'b-pend'}">${ok?(fl?'4-2-1':'AAPD'):t('pendingS')}</span>`};
 const lbtn=(h,l,d,a)=>`<a class="lbtn" href="${h}" target="_blank" rel="noopener"${a?` aria-label="${a}"`:''}><span class="lb">${I('external-link')}${l}</span><small>${d}</small></a>`;
@@ -2198,7 +2203,7 @@ function guidesPage(){
  <div class="search sm" role="search"><span class="si">${I('search')}</span><input id="gq" type="search" autocomplete="off" placeholder="${t('searchPh')}" aria-label="${t('searchPh')}"></div>
  <div class="glist fill" id="glist">${glist('')}</div></div>`}
 const GRPS=[['tx','grpTx','file-text'],['med','grpMed','pill'],['ref','grpRef','book-open-check']];
-function glist(q){q=(q||'').trim().toLowerCase();const hit=s=>s.toLowerCase().includes(q);const r=GUIDES.filter(g=>!q||hit(g.ar)||hit(g.en)||hit(g.kw)||hit(g.topicAr)||hit(g.topicEn));
+function glist(q){q=nz(q);const hit=s=>nz(s).includes(q);const r=GUIDES.filter(g=>!q||hit(g.ar)||hit(g.en)||hit(g.kw)||hit(g.topicAr)||hit(g.topicEn));
  if(!r.length)return `<p class="empty">${t('noRes')}</p>`;
  return GRPS.map(([k,lb,ic])=>{const it=r.filter(g=>g.grp===k);if(!it.length)return '';
   return `<h3 class="gh">${t(lb)}</h3>${it.map(g=>`<a class="grow" href="${g.pdf||g.page}" target="_blank" rel="noopener"><span class="gi" aria-hidden="true">${I(ic)}</span><span class="gt"><b>${lang==='ar'?g.ar:g.en}</b><small>AAPD · ${lang==='ar'?g.topicAr:g.topicEn}</small></span><span class="yr">${g.y}</span><span class="go" aria-hidden="true">${I('external-link')}</span></a>`).join('')}`}).join('')}
@@ -2277,16 +2282,23 @@ function showResult(c,r){const box=$('#resbox');
  compactForm(inputs)}
 function compactForm(inputs){const pg=document.querySelector('.tool2'),f=$('#tf');if(!pg||!f)return;let b=f.querySelector('.isum');
  if(!b){b=document.createElement('div');b.className='isum';f.prepend(b)}
- b.innerHTML=`<span>${inputs.map(esc).join(' · ')}</span><button class="btn sm" type="button" data-act="editin">${I('pencil','xs')} ${lang==='ar'?'تعديل':'Edit'}</button>`;
+ b.innerHTML=`<span>${inputs.map(esc).join(' · ')}</span><button class="btn sm" type="button" data-act="editin">${I('pencil','xs')} ${t('edit')}</button>`;
  pg.classList.add('done');const o=$('#out');o&&(o.scrollTop=0)}
-async function copyText(s){try{await navigator.clipboard.writeText(s);toast(t('copied'))}catch(e){const ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(t('copied'))}catch(x){}ta.remove()}}
+async function copyText(s){try{await navigator.clipboard.writeText(s);toast(t('copied'))}catch(e){const ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,s.length);let ok=false;try{ok=document.execCommand('copy')}catch(x){}ta.remove();toast(ok?t('copied'):t('copyFail'))}}
 
 /* ---------- QR ---------- */
 function qrMatrix(text){const q=new QRLIB(-1,QRLIB.ECL.H);q.addData(text);q.make();const n=q.getModuleCount();const m=[];for(let r=0;r<n;r++){m.push([]);for(let c=0;c<n;c++)m[r].push(q.isDark(r,c))}return m}
 function qrSVG(text,cls){const m=qrMatrix(text),n=m.length,q=4;let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(m[r][c])d+=`M${c+q} ${r+q}h1v1h-1z`;
  return `<svg ${cls?`class="${cls}"`:''} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+2*q} ${n+2*q}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#142849"/></svg>`}
 function dl(name,url){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}
-function qrPNG(){const m=qrMatrix(FINAL_URL),n=m.length,q=4,s=24,cv=document.createElement('canvas');cv.width=cv.height=(n+2*q)*s;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.fillStyle='#142849';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(m[r][c])x.fillRect((c+q)*s,(r+q)*s,s,s);dl('PDDAH-QR.png',cv.toDataURL('image/png'))}
+const isIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+/* save a file: share sheet first (works in iPhone home-screen mode) → iOS: open it in a new tab to long-press/save → normal download */
+async function saveFile(name,blob){let f=null;try{f=new File([blob],name,{type:blob.type})}catch(e){}
+ if(f&&navigator.maxTouchPoints>0&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return toast(t('saved'))}catch(e){if(e&&e.name==='AbortError')return}}
+ const u=URL.createObjectURL(blob);
+ if(isIOS()){const w=window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),60000);if(!w)toast(t('saveFail'));return}
+ dl(name,u);setTimeout(()=>URL.revokeObjectURL(u),4000);toast(t('saved'))}
+function qrPNG(){const m=qrMatrix(FINAL_URL),n=m.length,q=4,s=24,cv=document.createElement('canvas');cv.width=cv.height=(n+2*q)*s;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.fillStyle='#142849';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(m[r][c])x.fillRect((c+q)*s,(r+q)*s,s,s);cv.toBlob(b=>b?saveFile('PDDAH-QR.png',b):toast(t('saveFail')),'image/png')}
 function printPoster(){$('#poster').innerHTML=`<div class="pl">${MARK}</div><h1><svg class="wm" viewBox="-2 8 234 44" role="img" aria-label="PDDAH" direction="ltr"><text direction="ltr" text-anchor="start" x="0" y="50" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="56" letter-spacing="2" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round" paint-order="stroke">PDDAH</text></svg></h1><p>${T.en.full}</p><p class="ar">${T.ar.full}</p>${qrSVG(FINAL_URL,'q')}<p class="ar">${T.ar.qrCap}</p><p>${T.en.qrCap}</p><p class="u">${esc(FINAL_URL)}</p>`;setTimeout(()=>print(),50)}
 
 /* ---------- settings ---------- */
@@ -2307,7 +2319,7 @@ function gateHTML(err,ok){const step=gStep;
  let body;
  if(step==='choose')body=`<div class="opt"><button class="btn primary" data-g="email">${I('mail')} ${t('gEmail')}</button><button class="btn" data-g="guest">${I('user')} ${t('gGuest')}</button></div>`;
  else{const up=step==='up';body=`<form id="gform" data-k="${up?'up':'in'}" novalidate><label class="f" for="ge">${t('gE')}<input class="inp" id="ge" type="email" inputmode="email" autocomplete="username" placeholder="name@email.com" value="${esc(gEmail)}"></label>
-  <label class="f" for="gp">${t('gP')}<span class="pw"><input class="inp" id="gp" type="password" autocomplete="${up?'new-password':'current-password'}" placeholder="••••••"><button type="button" class="eye" data-g="eye" aria-label="show">${SV.eye}</button></span></label>
+  <label class="f" for="gp">${t('gP')}<span class="pw"><input class="inp" id="gp" type="password" autocomplete="${up?'new-password':'current-password'}" placeholder="••••••"><button type="button" class="eye" data-g="eye" aria-label="${t('show')}">${SV.eye}</button></span></label>
   <label class="rem"><input type="checkbox" id="grem" ${gRem?'checked':''}><span class="bx">${I('check')}</span>${t('gRem')}</label><p class="err ${ok?'ok':''}" role="alert">${err||''}</p><button class="btn primary" type="submit" style="height:46px">${up?t('gUp'):t('gIn')}</button></form>
   <div class="glinks">${up?`<button data-g="in">${t('gToIn')}</button>`:`<button data-g="up">${t('gToUp')}</button><button data-g="reset">${t('gForgot')}</button>`}<button data-g="back">${t('gBack')}</button></div>`}
  return head+body+`<p class="priv">${I('lock','xs')} ${t('gPriv')}</p></div>`}
@@ -2343,7 +2355,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data
  else if(a==='lang'){lang=lang==='ar'?'en':'ar';ls('pdd-lang',lang);render()}
  else if(a==='theme'){const cur=document.documentElement.dataset.theme;themePref=cur==='dark'?'light':'dark';ls('pdd-theme',themePref);applyTheme();renderChrome()}
  else if(a==='reset'){const f=$('#tf');f.reset();f.querySelectorAll('.err').forEach(x=>x.textContent='');f.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));$('#wkg')&&($('#wkg').textContent='');render();return;f.querySelectorAll('[data-seg]').forEach(s=>s.querySelectorAll('button').forEach((x,i)=>{x.classList.toggle('on',i===0);x.setAttribute('aria-pressed',i===0)}))}
- else if(a==='back'){history.length>1?history.back():location.hash='#/calc'}
+ else if(a==='back'){navN>0?history.back():location.hash='#/calc'}
  else if(a==='copy')copyText(lastCopy);
  else if(a==='editin'){const pg=document.querySelector('.tool2');pg&&pg.classList.remove('done')}
  else if(a==='clearq'){$('#q').value='';$('#res').innerHTML='';b.hidden=true;$('#q').focus()}
@@ -2352,14 +2364,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data
  else if(a==='signin'){$('#layer').innerHTML='';gStep='in';showGate()}
  else if(a==='addsoon')toast(t('addSoon'));
  else if(a==='qrpng')qrPNG();
- else if(a==='qrsvg')dl('PDDAH-QR.svg','data:image/svg+xml;charset=utf-8,'+encodeURIComponent(qrSVG(FINAL_URL)));
+ else if(a==='qrsvg')saveFile('PDDAH-QR.svg',new Blob([qrSVG(FINAL_URL)],{type:'image/svg+xml'}));
  else if(a==='qrprint')printPoster();
 });
 document.addEventListener('input',e=>{
- if(e.target.id==='q'){const r=search(e.target.value);$('.sx').hidden=!e.target.value;$('#res').innerHTML=r===null?'':`<div class="results" role="listbox">${r.length?r.map(x=>`<a href="${x.h}" role="option">${I(x.ic)}${esc(x.l)}<em>${x.ty}</em></a>`).join(''):`<div class="empty">${t('noRes')}</div>`}</div>`}
+ if(e.target.id==='q'){const r=search(e.target.value);$('.sx').hidden=!e.target.value;$('#res').innerHTML=r===null?'':`<div class="results" role="listbox">${r.length?r.map(x=>`<a href="${x.h}" role="option"${x.x?' target="_blank" rel="noopener"':''}>${I(x.ic)}${esc(x.l)}<em>${x.ty}</em></a>`).join(''):`<div class="empty">${t('noRes')}</div>`}</div>`}
  if(e.target.id==='gq')$('#glist').innerHTML=glist(e.target.value)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#layer').innerHTML)$('#layer').innerHTML=''});
-addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+let navN=0;/* in-app navigations, so «رجوع» never leaves the site */
+addEventListener('hashchange',()=>{navN++;render();scrollTo(0,0)});
 
 /* ---------- start: FIKKHA intro → sign-in (email / guest) → site ---------- */
 const INTRO_SVG=`<svg class="isv" viewBox="0 0 100 100" aria-hidden="true">
